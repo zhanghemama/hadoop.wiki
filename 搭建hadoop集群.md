@@ -7,13 +7,12 @@ Welcome to the hadoop wiki!第一步，准备环境，系统CentOS7 64bit
 启动配置文件后再ping下，此时网络应该好了。
 
 
-附件1，选择网络模式![](file:///Users/huizhen/Desktop/附件1.png)
+附件1，选择网络模式
 
 
-附件2，网络选择share with my Mac![](file:///Users/huizhen/Desktop/附件2.png)
+附件2，网络选择share with my Mac
 
-
-附件3，我的机器上的网络配置文件ifcfg-ens33![](file:///Users/huizhen/Desktop/附件3.png)
+附件3，我的机器上的网络配置文件ifcfg-ens33
 
 3.给CentOS，安装可视化桌面，yum -y groups install "GNOME Desktop",安装完后再配置下systemctl set-default graphical.target,最后reboot进去可视化桌面系统。
 
@@ -142,10 +141,10 @@ OpenJDK 64-Bit Server VM (build 25.191-b12, mixed mode)
 7.克隆虚拟机，先把CentOS关机，然后take snapshots，然后在某个snapshot上面右键选中Create Full Clone，参考附件4，5
 
 
-附件4![](file:///Users/huizhen/Desktop/附件4.png)
+附件4
 
 
-附件5![](file:///Users/huizhen/Desktop/附件5.png)
+附件5
 
 克隆完成，启动机器后，会出现没有网络设备信息，无法连接网络的情况，解决方案如下：
 
