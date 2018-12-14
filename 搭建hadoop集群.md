@@ -6,7 +6,6 @@ Welcome to the hadoop wiki!第一步，准备环境，系统CentOS7 64bit
 
 启动配置文件后再ping下，此时网络应该好了。
 
-/Users/huizhen/Desktop/附件1.png
 附件1，选择网络模式
 
 
