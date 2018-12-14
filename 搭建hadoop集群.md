@@ -1,7 +1,7 @@
-Welcome to the hadoop wiki!第一步，准备环境，系统CentOS7 64bit
-
+第一步，准备环境，系统CentOS7 64bit
+#
 1.安装，我是在mac os10.13.4上安装VMWare Fusion，然后安装linux系统CentOS-7-x86_64-Minimal-1804
-
+#
 2.CentOS系统装好后，先确保能上网。网络模式选择NAT，详细见附件1和附件2.如果此时不能上网，可以ping www.baidu.com来测试，启动下对应的配置文件，/etc/sysconfig/network-scripts下ifcfg-XXX，执行命令ifup ifcfg-ens33.
 
 启动配置文件后再ping下，此时网络应该好了。
@@ -12,9 +12,9 @@ Welcome to the hadoop wiki!第一步，准备环境，系统CentOS7 64bit
 附件2，网络选择share with my Mac![](https://github.com/zhanghemama/hadoop/blob/master/附件2.png)
 
 附件3，我的机器上的网络配置文件ifcfg-ens33![](https://github.com/zhanghemama/hadoop/blob/master/附件3.png)
-
+#
 3.给CentOS，安装可视化桌面，yum -y groups install "GNOME Desktop",安装完后再配置下systemctl set-default graphical.target,最后reboot进去可视化桌面系统。
-
+#
 4.root账户登陆系统，然后创建一个hadoop用户，用给它sudo的权限，具体命令如下：
 
 [root@localhost ~]$useradd hadoop
@@ -34,7 +34,7 @@ root ALL=(ALL) ALL
 hadoop ALL=(ALL) ALL
 
 [root@localhost ~]$chmod u-w /etc/sudoers
-
+#
 5.设置静态IP，VMware默认使用动态的IP，但是由于Hadoop集群是使用机器名进行定位的，在/etc/hosts中配置了机器名和IP的映射，如果IP不断变化，则需要不断修改配置文件，所以这里需要把IP设置为静态，方便后面的操作。
 
 1）查看DNS信息，可以在/etc/resolv.conf中查看DNS信息，nameserver那项就是
@@ -94,7 +94,7 @@ GATEWAY=192.168.222.2（自己机器网络的网关）
 防火墙不开机启动
 
 [root@localhost ~]$chkconfig iptables off
-
+#
 6.安装jdk，
 
 1)CentOS系统自带安装了，如果没有可以查找并安装。
@@ -136,7 +136,7 @@ source /etc/profile
 OpenJDK Runtime Environment (build 1.8.0_191-b12)
 
 OpenJDK 64-Bit Server VM (build 25.191-b12, mixed mode)
-
+#
 7.克隆虚拟机，先把CentOS关机，然后take snapshots，然后在某个snapshot上面右键选中Create Full Clone，参考附件4，5
 
 
@@ -148,7 +148,7 @@ OpenJDK 64-Bit Server VM (build 25.191-b12, mixed mode)
 克隆完成，启动机器后，会出现没有网络设备信息，无法连接网络的情况，解决方案如下：
 
 删除/etc/udev/rules.d/70-persistent-net.rules，修改/etc/sysconfig/network-scripts/ifcfg-eth0，注释硬件地址那一行，重启系统，重新启动网络配置文件ifcfg-ens33。
-
+#
 8.配置ssh免密码登陆
 
 1）启动三台机器，分别修改机器名为master、slave1、slave2，重启系统。
@@ -292,7 +292,7 @@ chmod 644 ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/id_rsa 
 
 至此环境就配置好了，下一步安装hadoop
-
+#
 第二步，安装hadoop
 
 1）在Hadoop官网网站，下载稳定版的并且已经编译好的二进制包，并解压缩。
