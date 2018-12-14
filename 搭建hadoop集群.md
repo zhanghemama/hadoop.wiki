@@ -452,7 +452,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jr
         <name>mapreduce.reduce.env</name>
         <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
     </property>
-
+备注，这三行在hadoop3.1.1上需要设置，否则找不到mr的时候找不到类
 </configuration>
 
 8）格式化HDFS：
