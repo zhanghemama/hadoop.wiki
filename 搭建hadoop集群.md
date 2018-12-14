@@ -36,7 +36,7 @@ hadoop ALL=(ALL) ALL
 [root@localhost ~]$chmod u-w /etc/sudoers
 #
 5.设置静态IP，VMware默认使用动态的IP，但是由于Hadoop集群是使用机器名进行定位的，在/etc/hosts中配置了机器名和IP的映射，如果IP不断变化，则需要不断修改配置文件，所以这里需要把IP设置为静态，方便后面的操作。
-
+#
 1）查看DNS信息，可以在/etc/resolv.conf中查看DNS信息，nameserver那项就是
 
 [root@localhost ~]$vim /etc/resolv.conf
@@ -44,7 +44,7 @@ hadoop ALL=(ALL) ALL
 nameserver 192.168.222.2
 
 search bogon
-
+#
 2）修改/etc/sysconfig/network-scripts/ifcfg-ens33(视自己机器上的文件而定，可以在目录/etc/sysconfig/network-scripts下用ls查看)
 
 [root@localhost ~]$vim /etc/sysconfig/network-scripts/ifcfg-ens33
@@ -70,7 +70,7 @@ TYPE=Ethernet
 IPV6INIT=no
 
 DNS1=192.168.222.2（与自己机器网络的网关一样）
-
+#
 3）修改/etc/sysconfig/network。
 
 [root@localhost ~]$vim /etc/sysconfig/network
@@ -86,7 +86,7 @@ GATEWAY=192.168.222.2（自己机器网络的网关）
 重启网络服务
 
 [root@localhost ~]$service network restart
-
+#
 4）关闭防火墙并修改其启动策略为不开机启动。如果执行下面命令提示iptables.service找不到，则需要安装，yum install iptables-services.x86_64(可以yum list，列出所有可以安装的，然后通过iptables查找)
 
 [root@localhost ~]$service iptables stop
@@ -96,13 +96,13 @@ GATEWAY=192.168.222.2（自己机器网络的网关）
 [root@localhost ~]$chkconfig iptables off
 #
 6.安装jdk，
-
+#
 1)CentOS系统自带安装了，如果没有可以查找并安装。
 
 [root@localhost ~]$yum search jdk
 
 [root@localhost ~]$yum install java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64 -y
-
+#
 2)设置环境变量，
 
 [root@localhost ~]$ll /etc/alternatives/java 
@@ -128,7 +128,7 @@ export CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
 source /etc/profile
 
 使得配置立即生效
-
+#
 3）使用java-version命令查看环境变量配置是否成功。
 
 [root@localhost ~]$java -versionopenjdk version "1.8.0_191"
@@ -150,7 +150,7 @@ OpenJDK 64-Bit Server VM (build 25.191-b12, mixed mode)
 删除/etc/udev/rules.d/70-persistent-net.rules，修改/etc/sysconfig/network-scripts/ifcfg-eth0，注释硬件地址那一行，重启系统，重新启动网络配置文件ifcfg-ens33。
 #
 8.配置ssh免密码登陆
-
+#
 1）启动三台机器，分别修改机器名为master、slave1、slave2，重启系统。
 
 [root@localhost ~]$vim /etc/sysconfig/network
@@ -164,7 +164,7 @@ NETWORKING_IPV6=no
 HOSTNAME=master
 
 下面操作都是在hadoop用户下操作的
-
+#
 2）修改master上的/etc/hosts。
 
 [hadoop@master ~]$sudo vim /etc/hosts
@@ -176,13 +176,13 @@ HOSTNAME=master
 192.168.222.132 slave1
 
 192.168.222.133 slave2
-
+#
 3）将hosts文件复制到slave1和slave2。
 
 [hadoop@master ~]$sudo scp /etc/hosts root@slave1:/etc
 
 [hadoop@master ~]$sudo scp /etc/hosts root@slave2:/etc
-
+#
 4）在master机器上使用hadoop用户登录（确保接下来的操作都是通过hadoop用户执行）。执行＄ssh-keygen-t rsa命令产生公钥。
 
 [hadoop@master ~]$ssh-keygen -t rsa
@@ -226,7 +226,7 @@ The key's randomart image is:
 | . ..=
 
 +-----------------+
-
+#
 5）将公钥复制到slave1和slave2。
 
 [hadoop@master ~]$ssh-copy-id -i ~/.ssh/id_rsa.pub slave1
@@ -248,13 +248,13 @@ hadoop@slave1
 hadoop@slave2
 
 的密码
-
+#
 6）再次登录，已经可以不需要密码可以登录slave1，slave2。
 
 [hadoop@master ~]$ssh slave1
 
 Last login: Wed Mar 25 14:40:41 2015 from master
-
+#
 7）现在在master机器上ssh ‘master’ 依然需要输入密码，上面的操作后生成了id_rsa（私钥）、id_rsa.pub(公钥)
 
 [hadoop@master ~]$cd ~/.ssh 
@@ -294,7 +294,7 @@ chmod 600 ~/.ssh/id_rsa
 至此环境就配置好了，下一步安装hadoop
 #
 第二步，安装hadoop
-
+#
 1）在Hadoop官网网站，下载稳定版的并且已经编译好的二进制包，并解压缩。
 
 [hadoop@master ~]$wget
@@ -306,7 +306,7 @@ hadoop-3.1.1.tar.gz
 [hadoop@master ~]$tar -zxf hadoop-3.1.1.tar.gz -C ~/local/opt
 
 [hadoop@master ~]$cd ~/local/opt/hadoop-3.1.1
-
+#
 2）设置环境变量：
 
 [hadoop@master ~]$vim ~/.bashrc
@@ -324,11 +324,11 @@ export HADOOP_YARN_HOME=$HADOOP_PREFIX
 export HADOOP_CONF_DIR=$HADOOP_PREFIX/etc/hadoop
 
 export PATH=$PATH:$HADOOP_PREFIX/bin:$HADOOP_PREFIX/sbin
-
+#
 3）修改配置文件（etc/hadoop/hadoop-env.sh），添加下面的命令（这里需要注意JAVA_HOME的设置需要根据自己机器的实际情况进行设置）：
 
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jre
-
+#
 4）修改配置文件（etc/hadoop/core-site.xml），内容如下：
 
 <configuration>
@@ -352,7 +352,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jr
 </configuration>
 
 如没有配置hadoop.tmp.dir参数，此时系统默认的临时目录为：/tmp/hadoo-hadoop。而这个目录在每次重启后都会被删掉，必须重新执行format才行，否则会出错
-
+#
 5）修改配置文件（etc/hadoop/hdfs-site.xml），内容如下：
 
 <configuration>
@@ -392,7 +392,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jr
 </configuration>
 
  (备注：replication 是数据副本数量，默认为3，salve少于3台就会报错)
-
+#
 6）修改配置文件（etc/hadoop/yarn-site.xml），内容如下：
 
 <configuration>
@@ -414,7 +414,7 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jr
 </property>
 
 </configuration>
-
+#
 7）修改配置文件（etc/hadoop/mapred-site.xml），内容如下：
 
 <configuration>
@@ -453,11 +453,11 @@ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jr
     </property>
 备注，这三行在hadoop3.1.1上需要设置，否则找不到mr的时候找不到类
 </configuration>
-
+#
 8）格式化HDFS：
 
 [hadoop@master ~]$hdfs namenode -format
-
+#
 9）启动hadoop集群，启动结束后使用jps命令列出守护进程验证安装是否成功。如果提示没有jps命令，则需要安装ant,yum install ant
 
 启动HDFS,
