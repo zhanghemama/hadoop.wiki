@@ -9,7 +9,7 @@
 #
 2）yum install mysql-server，yum install mysql-devel，安装依赖的时候会提示mariadb跟mysql冲突，可忽略--skip-broken3）在配置文件/etc/my.cnf的[mysqld]中加入character-set-server=utf8
 #
-4）启动mysql服务，service mysqld start
+4）启动mysql服务，service mysql start
 #
 5）登陆mysql，mysql -u root -p
 #
