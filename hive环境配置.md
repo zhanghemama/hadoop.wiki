@@ -48,11 +48,18 @@ rm -rf $HADOOP_HOME/share/hadoop/yarn/lib/jline-0.9.94.jar
 5.在＄HIVE_HOME/bin启动hive，
 [root@slave2 bin]# ./hive
 #
-6.可能会遇见错误,Exception in thread "main" java.lang.RuntimeException: org.apache.hadoop.security.AccessControlException: Permission denied: user=root, access=EXECUTE, inode="/tmp":hadoop:supergroup:drwx------
+6.可能会遇见错误,
+#
+1)Exception in thread "main" java.lang.RuntimeException: org.apache.hadoop.security.AccessControlException: Permission denied: user=root, access=EXECUTE, inode="/tmp":hadoop:supergroup:drwx------
 #
 解决：这个是因为root账户没有权限，hadoop用户有，切换到hadoop用户，赋给root用户权限
 [hadoop@slave2 ~]$ hadoop fs -chown -R root:root  /tmp
 再切换到root用户执行hive命令就可以了
+#
+2)No Route to host
+解决：
+查看防火墙状态：firewall-cmd --state
+关闭防火墙：systemctl stop firewalld.service
 #
 Logging initialized using configuration in jar:file:/root/local/opt/apache-hive-3.1.1-bin/lib/hive-common-3.1.1.jar!/hive-log4j2.properties Async: true
 Hive-on-MR is deprecated in Hive 2 and may not be available in the future versions. Consider using a different execution engine (i.e. spark, tez) or using Hive 1.X releases.
